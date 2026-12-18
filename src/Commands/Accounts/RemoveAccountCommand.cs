@@ -14,7 +14,7 @@ public sealed class RemoveAccountCommand : AsyncCommand<RemoveAccountCommand.Set
         [Description("Account name")]
         public string Name { get; init; } = "";    }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
 

@@ -27,7 +27,7 @@ public sealed class PostgresConnectCommand : AsyncCommand<PostgresConnectCommand
           \x             toggle expanded rows \q    quit
         """;
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         if (!Interactive.IsTerminal)
             throw SliplaneException.Invalid("connect is interactive and needs a terminal.",

@@ -15,7 +15,7 @@ public sealed class ListAccountsCommand : AsyncCommand<ListAccountsCommand.Setti
         public bool Check { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
 

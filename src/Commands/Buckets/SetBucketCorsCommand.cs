@@ -38,7 +38,7 @@ public sealed class SetBucketCorsCommand : AsyncCommand<SetBucketCorsCommand.Set
         public int? MaxAgeSeconds { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var bucketId = await Resolve.BucketAsync(client, settings.BucketId);

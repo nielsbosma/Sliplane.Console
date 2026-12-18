@@ -40,7 +40,7 @@ public sealed class CreateSshKeyCommand : AsyncCommand<CreateSshKeyCommand.Setti
         }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var publicKey = ReadPublicKey(settings);
         var body = new Dictionary<string, object> { ["name"] = settings.Name, ["publicKey"] = publicKey };

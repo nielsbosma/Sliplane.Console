@@ -89,7 +89,7 @@ public sealed class CreateServiceCommand : AsyncCommand<CreateServiceCommand.Set
         public string[]? Volumes { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var projectId = await Resolve.ProjectOrDefaultAsync(client, settings, settings.ProjectId);

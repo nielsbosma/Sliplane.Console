@@ -22,7 +22,7 @@ public sealed class RescaleServerCommand : AsyncCommand<RescaleServerCommand.Set
         public string? BillingCycle { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var serverId = await Resolve.ServerAsync(client, settings.ServerId);

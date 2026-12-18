@@ -13,7 +13,7 @@ public sealed class GetServerCommand : AsyncCommand<GetServerCommand.Settings>
         public required string ServerId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var serverId = await Resolve.ServerAsync(client, settings.ServerId);

@@ -16,7 +16,7 @@ public sealed class ListPresetsCommand : AsyncCommand<ListPresetsCommand.Setting
         public string? Tag { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         var catalog = await PresetCatalog.FetchAsync();
@@ -71,7 +71,7 @@ public sealed class DeployPresetCommand : AsyncCommand<DeployPresetCommand.Setti
         public bool ShowSecrets { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var catalog = await PresetCatalog.FetchAsync();

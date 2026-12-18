@@ -13,7 +13,7 @@ public sealed class DeleteBucketCommand : AsyncCommand<DeleteBucketCommand.Setti
         public required string BucketId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var bucketId = await Resolve.BucketAsync(client, settings.BucketId);

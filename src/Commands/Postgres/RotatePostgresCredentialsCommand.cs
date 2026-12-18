@@ -5,7 +5,7 @@ namespace Sliplane.Console.Commands.Postgres;
 
 public sealed class RotatePostgresCredentialsCommand : AsyncCommand<PostgresSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);

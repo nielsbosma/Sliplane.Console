@@ -13,7 +13,7 @@ public sealed class RestorePostgresCommand : AsyncCommand<RestorePostgresCommand
         public required string Timestamp { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);

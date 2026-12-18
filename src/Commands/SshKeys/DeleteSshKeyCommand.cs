@@ -14,7 +14,7 @@ public sealed class DeleteSshKeyCommand : AsyncCommand<DeleteSshKeyCommand.Setti
         public required string KeyId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         settings.Confirm($"Delete SSH key {settings.KeyId}?");

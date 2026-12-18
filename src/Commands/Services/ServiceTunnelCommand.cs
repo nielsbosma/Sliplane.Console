@@ -43,7 +43,7 @@ public sealed class ServiceTunnelCommand : AsyncCommand<ServiceTunnelCommand.Set
         }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var ttl = SshSession.ParseTtl(settings.Ttl);
         var client = settings.CreateClient();
