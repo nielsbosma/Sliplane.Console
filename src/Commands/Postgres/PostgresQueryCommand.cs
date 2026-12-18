@@ -38,7 +38,7 @@ public sealed class PostgresQueryCommand : AsyncCommand<PostgresQueryCommand.Set
         }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var sql = settings.Sql
                   ?? (settings.File is null or "-"

@@ -6,7 +6,7 @@ namespace Sliplane.Console.Commands.Config;
 
 public sealed class ShowConfigCommand : Command<LocalSettings>
 {
-    public override int Execute(CommandContext context, LocalSettings settings)
+    public override int Execute(CommandContext context, LocalSettings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         var config = ConfigStore.Load();

@@ -37,7 +37,7 @@ public sealed class AgentInitCommand : Command<AgentInitCommand.Settings>
           resource back first and prefer `services set-env` for one variable.
         """;
 
-    public override int Execute(CommandContext context, Settings settings)
+    public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         var path = settings.File ?? (!System.IO.File.Exists("AGENTS.md") && System.IO.File.Exists("CLAUDE.md") ? "CLAUDE.md" : "AGENTS.md");

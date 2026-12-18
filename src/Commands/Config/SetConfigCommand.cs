@@ -31,7 +31,7 @@ public sealed class SetConfigCommand : AsyncCommand<SetConfigCommand.Settings>
         };
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         var isOutput = settings.Key.Equals("output", StringComparison.OrdinalIgnoreCase);

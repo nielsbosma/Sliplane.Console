@@ -13,7 +13,7 @@ namespace Sliplane.Console.Commands.Postgres;
 /// </summary>
 public sealed class ListPostgresAllowlistCommand : AsyncCommand<PostgresSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);
@@ -43,7 +43,7 @@ public sealed class AddPostgresAllowlistCommand : AsyncCommand<AddPostgresAllowl
             (Source is null) == MyIp ? ValidationResult.Success() : ValidationResult.Error("Pass exactly one of --source or --my-ip.");
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);
@@ -77,7 +77,7 @@ public sealed class RemovePostgresAllowlistCommand : AsyncCommand<RemovePostgres
         public required string Source { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);
@@ -100,7 +100,7 @@ public sealed class RemovePostgresAllowlistCommand : AsyncCommand<RemovePostgres
 
 public sealed class ClearPostgresAllowlistCommand : AsyncCommand<PostgresSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, PostgresSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var postgresId = await Resolve.PostgresAsync(client, settings.PostgresId);

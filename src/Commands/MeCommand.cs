@@ -14,7 +14,7 @@ public sealed class MeCommand : AsyncCommand<MeCommand.Settings>
         public bool Ip { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         if (settings.Ip)

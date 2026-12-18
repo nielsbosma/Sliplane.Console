@@ -14,7 +14,7 @@ public sealed class ListServicesCommand : AsyncCommand<ListServicesCommand.Setti
         public string? ProjectId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
 

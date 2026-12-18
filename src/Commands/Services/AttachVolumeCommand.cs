@@ -37,7 +37,7 @@ public sealed class AttachVolumeCommand : AsyncCommand<AttachVolumeCommand.Setti
         }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var mountPath = PathArg.Check(settings.MountPath, "--mount-path");
         var client = settings.CreateClient();

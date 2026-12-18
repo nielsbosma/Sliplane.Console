@@ -5,7 +5,7 @@ namespace Sliplane.Console.Commands.Servers;
 
 public sealed class ListServersCommand : AsyncCommand<ApiSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.GetAsync("servers");

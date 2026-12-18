@@ -13,7 +13,7 @@ public sealed class GetCredentialsCommand : AsyncCommand<GetCredentialsCommand.S
         public required string CredentialId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var credentialId = await Resolve.CredentialAsync(client, settings.CredentialId);

@@ -30,7 +30,7 @@ public sealed class ListBucketFilesCommand : AsyncCommand<ListBucketFilesCommand
         public int Limit { get; init; } = 1000;
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var bucket = await BucketFiles.FindAsync(client, settings.BucketId);
@@ -85,7 +85,7 @@ public sealed class UploadBucketFileCommand : AsyncCommand<UploadBucketFileComma
         public string? ContentType { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         if (!System.IO.File.Exists(settings.File))
             throw SliplaneException.Invalid($"'{settings.File}' does not exist.");
@@ -130,7 +130,7 @@ public sealed class DownloadBucketFileCommand : AsyncCommand<DownloadBucketFileC
         public bool Force { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var target = settings.Out ?? Path.GetFileName(settings.Key.TrimEnd('/'));
         if (string.IsNullOrEmpty(target)) throw SliplaneException.Invalid("Cannot derive a file name from that key.", "Pass --out <path>.");
@@ -173,7 +173,7 @@ public sealed class RemoveBucketFileCommand : AsyncCommand<RemoveBucketFileComma
         public required string Key { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var bucket = await BucketFiles.FindAsync(client, settings.BucketId);

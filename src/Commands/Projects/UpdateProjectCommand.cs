@@ -17,7 +17,7 @@ public sealed class UpdateProjectCommand : AsyncCommand<UpdateProjectCommand.Set
         public required string Name { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var projectId = await Resolve.ProjectAsync(client, settings.ProjectId);

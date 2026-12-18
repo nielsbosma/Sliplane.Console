@@ -37,7 +37,7 @@ public sealed class LoginAccountCommand : AsyncCommand<LoginAccountCommand.Setti
             : ValidationResult.Success();
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         if (!Interactive.IsTerminal)

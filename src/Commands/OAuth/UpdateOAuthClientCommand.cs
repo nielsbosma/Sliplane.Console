@@ -25,7 +25,7 @@ public sealed class UpdateOAuthClientCommand : AsyncCommand<UpdateOAuthClientCom
         public string[]? RedirectUris { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var body = new Dictionary<string, object>();

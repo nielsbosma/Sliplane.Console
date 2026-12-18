@@ -25,7 +25,7 @@ public sealed class CreateCredentialsCommand : AsyncCommand<CreateCredentialsCom
         public required string Token { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var result = await client.PostAsync("registry-credentials", new

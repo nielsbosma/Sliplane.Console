@@ -9,7 +9,7 @@ namespace Sliplane.Console.Commands;
 
 public sealed class VersionCommand : Command<LocalSettings>
 {
-    public override int Execute(CommandContext context, LocalSettings settings)
+    public override int Execute(CommandContext context, LocalSettings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         Output.WriteObject(new Dictionary<string, object?>
@@ -41,7 +41,7 @@ public sealed class UpdateCommand : AsyncCommand<UpdateCommand.Settings>
         return info.Split('+')[0];
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
         var current = Current();

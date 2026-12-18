@@ -18,7 +18,7 @@ public sealed class ListServiceDomainsCommand : AsyncCommand<ListServiceDomainsC
         public required string ServiceId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var (_, service) = await Resolve.ServiceMatchAsync(client, settings.ProjectId, settings.ServiceId);

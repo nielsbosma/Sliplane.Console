@@ -14,7 +14,7 @@ public sealed class DeleteProjectCommand : AsyncCommand<DeleteProjectCommand.Set
         public required string ProjectId { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         var projectId = await Resolve.ProjectAsync(client, settings.ProjectId);
